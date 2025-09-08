@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Candidate Application</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body { margin:0; font-family:'Poppins',sans-serif; background:#f0fdf4; color:#1e293b; }
+    header, footer { background:#86efac; color:white; text-align:center; padding:15px; }
+    nav { background:#93c5fd; text-align:center; padding:10px; }
+    nav a { color:white; margin:0 12px; text-decoration:none; font-weight:600; }
+    nav a:hover { color:#1e293b; }
+    .form-container {
+      width: 450px; max-width: 90%; margin: 30px auto; padding: 20px;
+      background: white; border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .form-container h2 { text-align:center; color:#16a34a; margin-bottom:15px; }
+    label { font-weight:600; display:block; margin-top:10px; }
+    input, textarea { width:100%; padding:10px; margin-top:5px; border:1px solid #ccc; border-radius:6px; }
+    button { width:100%; margin-top:15px; padding:12px; background:#93c5fd; color:white; font-weight:600; border:none; border-radius:6px; cursor:pointer; }
+    button:hover { background:#86efac; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Candidate Application</h1>
+</header>
+
+<nav>
+  <a th:href="@{/}">Home</a>
+  <a th:href="@{/candidateForm}">Application</a>
+  <a th:href="@{/candidateList}">Candidate List</a>
+</nav>
+
+<div class="form-container">
+  <h2 th:text="${application.id != null} ? 'Edit Application' : 'New Application'">New Application</h2>
+  <form th:action="@{/submitApplication}" th:object="${application}" method="post">
+    <input type="hidden" th:field="*{id}"/>
+    
+    <label>Full Name</label>
+    <input type="text" th:field="*{fullName}" required/>
+    
+    <label>Email</label>
+    <input type="email" th:field="*{email}" required/>
+    
+    <label>Contact Number</label>
+    <input type="text" th:field="*{contact}" required/>
+    
+    <label>Address</label>
+    <textarea th:field="*{address}" rows="3"></textarea>
+    
+    <label>Date of Birth</label>
+    <input type="date" th:field="*{date}"/>
+    
+    <label>Skills</label>
+    <input type="text" th:field="*{skills}"/>
+    
+    <label>Experience (Years)</label>
+    <input type="number" th:field="*{experience}" min="0"/>
+    
+    <label>LinkedIn Profile</label>
+    <input type="url" th:field="*{url}"/>
+    
+    <button type="submit" th:text="${application.id != null} ? 'Update' : 'Submit'">Submit</button>
+  </form>
+</div>
+
+<footer>
+  <p>© 2025 Candidate Management System</p>
+</footer>
+
+</body>
+</html>

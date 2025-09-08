@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Candidate Portal - Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body { margin: 0; font-family: 'Poppins', sans-serif; background: #f0fdf4; color: #1e293b; }
+    header, footer { background: #86efac; color: white; text-align: center; padding: 15px; }
+    nav { background: #93c5fd; text-align: center; padding: 10px; }
+    nav a { color: white; margin: 0 12px; text-decoration: none; font-weight: 600; }
+    nav a:hover { color: #1e293b; }
+
+    .login-form { width: 350px; margin: 50px auto; background: white; padding: 25px;
+                  border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    .login-form h2 { text-align: center; color: #16a34a; margin-bottom: 15px; }
+    label { font-weight: 600; }
+    input[type="text"], input[type="password"] {
+      width: 100%; padding: 10px; margin: 8px 0; border: 1px solid #ccc; border-radius: 6px;
+    }
+    button { width: 100%; padding: 10px; background: #93c5fd; color: white; font-weight: 600;
+             border: none; border-radius: 6px; margin-top: 10px; }
+    button:hover { background: #86efac; }
+    .error-message { color: red; text-align: center; }
+    .register-link { text-align: center; margin-top: 10px; }
+    .register-link a { color: #16a34a; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Candidate Portal</h1>
+  </header>
+
+  <nav>
+    <a th:href="@{/}">Home</a>
+    <a th:href="@{/register}">Register</a>
+    <a th:href="@{/login}">Login</a>
+    <a th:href="@{/candidateForm}">Application</a>
+  </nav>
+
+  <section class="login-form">
+    <h2>Login</h2>
+
+    <!-- Show error if login fails -->
+    <p class="error-message" th:if="${error}" th:text="${error}"></p>
+
+    <form th:action="@{/login}" method="post">
+      <label>Username</label>
+      <input type="text" name="username" required>
+
+      <label>Password</label>
+      <input type="password" id="password" name="password" required>
+
+      <label>
+        <input type="checkbox" oninput="password.type=this.checked?'text':'password'"> Show Password
+      </label>
+
+      <button type="submit">Login</button>
+
+      <p class="register-link">No account? <a th:href="@{/register}">Register</a></p>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2025 Candidate Management System</p>
+  </footer>
+
+</body>
+</html>

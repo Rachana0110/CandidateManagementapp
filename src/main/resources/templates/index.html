@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Candidate Portal - Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #f0fdf4; 
+      color: #1e293b; 
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #86efac, #93c5fd); 
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+      border-bottom-left-radius: 40px;
+      border-bottom-right-radius: 40px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.5em;
+    }
+    header p {
+      margin-top: 10px;
+      font-size: 1.1em;
+      opacity: 0.95;
+    }
+
+    /* Navbar */
+    nav {
+      background: #93c5fd; 
+      padding: 14px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin: 0 18px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      padding: 6px 14px;
+      border-radius: 6px;
+    }
+    nav a:hover {
+      background: #86efac; 
+      color: #1e293b;
+      box-shadow: 0 0 12px #86efac;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 70px 20px;
+      background: white;
+      margin: 40px auto;
+      width: 80%;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    .hero h1 {
+      color: #16a34a; 
+      font-size: 2.2em;
+    }
+    .quote {
+      font-style: italic;
+      margin: 20px 0;
+      color: #475569;
+      font-size: 1.2em;
+    }
+
+    /* Feature Buttons */
+    .buttons a {
+      display: inline-block;
+      margin: 12px;
+      padding: 14px 26px;
+      background: linear-gradient(135deg, #93c5fd, #86efac);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+      font-weight: 600;
+      box-shadow: 0 5px 15px rgba(147, 197, 253, 0.4);
+    }
+    .buttons a:hover {
+      transform: scale(1.08);
+      background: linear-gradient(135deg, #86efac, #93c5fd);
+      box-shadow: 0 8px 20px rgba(34,197,94,0.4);
+    }
+
+    /* Feature Section */
+    .features {
+      width: 80%;
+      margin: 40px auto;
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .feature-card {
+      background: white;
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      width: 280px;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+    }
+    .feature-card h3 {
+      color: #16a34a;
+      margin-bottom: 12px;
+    }
+    .feature-card p {
+      color: #475569;
+      margin-bottom: 18px;
+    }
+    .feature-card a {
+      display: inline-block;
+      padding: 10px 20px;
+      background: linear-gradient(135deg, #93c5fd, #86efac);
+      color: white;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    .feature-card a:hover {
+      background: linear-gradient(135deg, #86efac, #93c5fd);
+      box-shadow: 0 8px 20px rgba(34,197,94,0.4);
+      transform: scale(1.05);
+    }
+
+    /* Footer */
+    footer {
+      background: #86efac; 
+      color: #1e293b;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+      font-size: 0.9em;
+      border-top-left-radius: 30px;
+      border-top-right-radius: 30px;
+      box-shadow: 0 -4px 12px rgba(0,0,0,0.1);
+    }
+    footer p {
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Welcome to Candidate Portal</h1>
+    <p>Your journey to opportunities starts here</p>
+  </header>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="/register">Register</a>
+    <a href="/login">Login</a>
+    <a href="/login">Application</a>
+    <a href="candidateList">Candidate List</a>
+  </nav>
+
+  <section class="hero">
+    <h1>Start Your Career with Us</h1>
+    <p class="quote">“Opportunities don’t happen, you create them.”</p>
+    <div class="buttons">
+      <a href="/register">Register Now</a>
+      <a href="/login">Login</a>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="feature-card">
+      <h3>Apply for Job</h3>
+      <p>Fill your details and submit your application to start your journey.</p>
+      <a href="/login">Apply Now</a>
+    </div>
+    <div class="feature-card">
+      <h3>View Candidates</h3>
+      <p>Check the list of all registered candidates and manage their details.</p>
+      <a href="candidateList">View List</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Candidate Management System</p>
+  </footer>
+
+</body>
+</html>
